@@ -1,0 +1,24 @@
+# Subject-05-CIS-Apple-macOS-26-Tahoe-Intune — MASTER INDEX
+
+| Subject | Code File | Linked Notes | CIS Controls | Guard Function |
+| :--- | :--- | :--- | :--- | :--- |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_01_tahoe_intune_guest_appstore_guard.py`](./code_01_tahoe_intune_guest_appstore_guard.py) | `[1, 2]` | `CIS 2.1.1.1, 2.2.1` | `enforce_tahoe_guest_and_appstore()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_02_tahoe_intune_filevault_core_guard.py`](./code_02_tahoe_intune_filevault_core_guard.py) | `[2]` | `CIS 2.3.1.1-2.3.1.4` | `enforce_tahoe_filevault_core()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_03_tahoe_intune_filevault_setup_lock_guard.py`](./code_03_tahoe_intune_filevault_setup_lock_guard.py) | `[2, 3]` | `CIS 2.3.1.5-2.3.2.1` | `enforce_tahoe_filevault_setup_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_04_tahoe_intune_loginwindow_activation_guard.py`](./code_04_tahoe_intune_loginwindow_activation_guard.py) | `[3]` | `CIS 2.4.1.1-2.5.1.1` | `enforce_tahoe_loginwindow_and_activation()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_05_tahoe_intune_firewall_caching_guard.py`](./code_05_tahoe_intune_firewall_caching_guard.py) | `[3]` | `CIS 2.6.1.1-2.6.2.2` | `enforce_tahoe_firewall_and_caching()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_06_tahoe_intune_sharing_erase_airplay_guard.py`](./code_06_tahoe_intune_sharing_erase_airplay_guard.py) | `[4, 6, 7]` | `CIS 2.7.1, 2.8.1-2.8.28` | `enforce_tahoe_sharing_and_erase_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_07_tahoe_intune_icloud_suite_lock_guard.py`](./code_07_tahoe_intune_icloud_suite_lock_guard.py) | `[4, 5, 6, 7, 8]` | `CIS 2.8.7-2.8.39` | `enforce_tahoe_icloud_suite_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_08_tahoe_intune_continuity_airdrop_mirroring_guard.py`](./code_08_tahoe_intune_continuity_airdrop_mirroring_guard.py) | `[5, 6, 7, 8]` | `CIS 2.8.9-2.8.38` | `enforce_tahoe_continuity_isolation()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_09_tahoe_intune_ard_startup_profile_users_guard.py`](./code_09_tahoe_intune_ard_startup_profile_users_guard.py) | `[5, 6]` | `CIS 2.8.13-2.8.26` | `enforce_tahoe_system_tamper_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_10_tahoe_intune_autofill_telemetry_touchid_guard.py`](./code_10_tahoe_intune_autofill_telemetry_touchid_guard.py) | `[6, 7]` | `CIS 2.8.23-2.8.32` | `enforce_tahoe_autofill_and_telemetry_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_11_tahoe_intune_ddm_passcode_timer_guard.py`](./code_11_tahoe_intune_ddm_passcode_timer_guard.py) | `[8]` | `CIS 2.9.1.1-2.9.1.5` | `enforce_tahoe_ddm_passcode_timers()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_12_tahoe_intune_ddm_passcode_complexity_guard.py`](./code_12_tahoe_intune_ddm_passcode_complexity_guard.py) | `[9]` | `CIS 2.9.1.6-2.9.1.13` | `enforce_tahoe_ddm_passcode_complexity()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_13_tahoe_intune_ddm_software_updates_guard.py`](./code_13_tahoe_intune_ddm_software_updates_guard.py) | `[10]` | `CIS 2.10.1.1-2.10.4` | `enforce_tahoe_ddm_software_updates()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_14_tahoe_intune_bsi_cryptex_rollback_guard.py`](./code_14_tahoe_intune_bsi_cryptex_rollback_guard.py) | `[10]` | `CIS 2.10.3.1-2.10.3.2` | `enforce_tahoe_bsi_and_no_rollback()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_15_tahoe_intune_energy_saver_fvkey_guard.py`](./code_15_tahoe_intune_energy_saver_fvkey_guard.py) | `[10, 11]` | `CIS 2.11.1.1-2.11.1.5` | `enforce_tahoe_energy_saver_and_fvkey()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_16_tahoe_intune_screensaver_sysext_guard.py`](./code_16_tahoe_intune_screensaver_sysext_guard.py) | `[11]` | `CIS 2.11.2.1-2.11.3.1` | `enforce_tahoe_screensaver_and_sysext()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_17_tahoe_intune_gatekeeper_xprotect_guard.py`](./code_17_tahoe_intune_gatekeeper_xprotect_guard.py) | `[11, 12]` | `CIS 2.12.1.1-2.12.2.1` | `enforce_tahoe_gatekeeper_and_xprotect()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_18_tahoe_intune_abm_locked_enrollment_psso_guard.py`](./code_18_tahoe_intune_abm_locked_enrollment_psso_guard.py) | `[1, 2, 12]` | `CIS 2.13.1 / Platform SSO` | `enforce_tahoe_abm_lock_and_psso()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_19_tahoe_intune_ddm_external_ai_apps_guard.py`](./code_19_tahoe_intune_ddm_external_ai_apps_guard.py) | `[12, 13]` | `CIS 2.14.1.1-2.14.2.1.3.1` | `enforce_tahoe_external_and_app_ai_lock()` |
+| `Subject-05-CIS-Apple-macOS-26-Tahoe-Intune` | [`code_20_tahoe_intune_ddm_system_ai_siri_guard.py`](./code_20_tahoe_intune_ddm_system_ai_siri_guard.py) | `[13]` | `CIS 2.14.2.2-2.14.3.1` | `enforce_tahoe_system_ai_and_siri_lock()` |
