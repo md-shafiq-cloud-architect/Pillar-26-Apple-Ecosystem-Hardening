@@ -68,6 +68,7 @@ Zero-Trust MDM & DevSecOps guards mapped to **CIS Apple iPadOS 26 Benchmark (v2.
 - **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
 
 ---
+
 ## `code_06_byod_safari_domains_guard.py`
 ### Architect X-Ray (CIS 2.2.2.1-2.3.1 | Notes: `[2, 3]`)
 - **Threat Blocked:** Enforces Safari anti-phishing warnings, restricts third-party cookies, and isolates Managed Safari Web Domains.
@@ -128,6 +129,135 @@ Zero-Trust MDM & DevSecOps guards mapped to **CIS Apple iPadOS 26 Benchmark (v2.
 
 ### Control & Kill-Switch Manual
 - **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_ipados_ai_and_pcc_lock()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+## `code_11_byod_per_app_camera_guard.py`
+### Architect X-Ray (iPadOS 26 Camera Allowlist | Notes: `[2]`)
+- **Threat Blocked:** Blocks global camera usage while permitting only allowlisted enterprise apps via allowedCameraRestrictionBundleIDs.
+- **Trade-off:** Unapproved video/scanner apps lose camera access until allowlisted.
+- **Async Q&A:** Q: Which key allows per-app camera access? A: allowedCameraRestrictionBundleIDs. | Q: Global camera setting? A: Restricted.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_per_app_camera_allowlist()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_12_byod_url_filtering_api_guard.py`
+### Architect X-Ray (iPadOS 26 URL Filtering API | Notes: `[2]`)
+- **Threat Blocked:** Enforces system-wide web threat protection using iPadOS 26 Network Extension URL Filtering API with PIR privacy.
+- **Trade-off:** Requires a compatible enterprise Network Extension filter provider.
+- **Async Q&A:** Q: How does URL Filtering preserve privacy? A: Uses Private Information Retrieval (PIR). | Q: Scope? A: System-wide.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_url_filtering_api()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_13_byod_wipe_free_migration_guard.py`
+### Architect X-Ray (iPadOS 26 Wipe-Free Migration | Notes: `[1, 4]`)
+- **Threat Blocked:** Verifies ADE supervision and authorizes Apple Business Manager Wipe-Free MDM Migration without factory resets.
+- **Trade-off:** Requires device registration inside Apple Business Manager (ABM).
+- **Async Q&A:** Q: Does Wipe-Free Migration erase user data? A: No, it migrates MDM servers seamlessly. | Q: Prerequisite? A: ADE enrollment.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_wipe_free_mdm_migration()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_14_byod_return_to_service_guard.py`
+### Architect X-Ray (iPadOS 26 Return to Service | Notes: `[4]`)
+- **Threat Blocked:** Wipes user data cleanly on shared iPads while preserving managed app binaries and isolating ephemeral AirPods pairing.
+- **Trade-off:** User session data is wiped immediately upon Return to Service trigger.
+- **Async Q&A:** Q: Why preserve managed app binaries? A: Eliminates re-download bandwidth delays. | Q: Audio pairing key? A: audio-accessory.settings.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_return_to_service_guard()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_15_byod_external_ai_declaration_guard.py`
+### Architect X-Ray (iPadOS 26 DDM AI Lock | Notes: `[5]`)
+- **Threat Blocked:** Enforces declarative external-intelligence.settings to block ChatGPT routing and Apple Intelligence in Shortcuts.
+- **Trade-off:** Disables generative AI actions inside custom user Shortcuts workflows.
+- **Async Q&A:** Q: Which DDM declaration governs external AI? A: com.apple.configuration.external-intelligence.settings. | Q: Shortcuts AI? A: Blocked.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_external_ai_declaration()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_16_byod_vpp_app_distribution_guard.py`
+### Architect X-Ray (CIS 2.0 ABM Apps & Books | Notes: `[1]`)
+- **Threat Blocked:** Enforces revocable org-owned app licensing via ABM Apps and Books (VPP) and auto-removes apps upon unenrollment.
+- **Trade-off:** Managed apps are deleted automatically if the user removes the BYOD profile.
+- **Async Q&A:** Q: What replaced legacy VPP? A: Apple Business Manager Apps and Books. | Q: DLP benefit? A: Auto-app wipe on unenroll.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_vpp_managed_apps()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_17_byod_pcc_multi_endpoint_dns_guard.py`
+### Architect X-Ray (CIS 2.9 PCC All 4 Relays | Notes: `[5]`)
+- **Threat Blocked:** Sinkholes all four Apple Private Cloud Compute relay domains at the DNS/firewall layer for strict on-device compliance.
+- **Trade-off:** Complex generative AI tasks requiring PCC cloud offload will fail.
+- **Async Q&A:** Q: How many PCC relay endpoints must be sinkholed? A: All 4 Cloudflare/Fastly/Apple relay domains. | Q: Why DNS block? A: No native iOS toggle exists.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_pcc_all_relays_blocked()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_18_byod_safari_heist_cookie_guard.py`
+### Architect X-Ray (CIS 2.2.2.2 HEIST Mitigation | Notes: `[3]`)
+- **Threat Blocked:** Blocks third-party cross-site cookies and enforces Intelligent Tracking Prevention to mitigate HEIST side-channel leaks.
+- **Trade-off:** Legacy cross-domain SSO widgets relying on third-party cookies may break.
+- **Async Q&A:** Q: Which exploit does cookie isolation mitigate? A: HEIST side-channel attacks. | Q: Allowed cookie modes? A: Visited or current site only.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_safari_cookie_isolation()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_19_byod_lockscreen_forensic_power_guard.py`
+### Architect X-Ray (CIS 2.2.1.13-2.2.1.14 | Notes: `[3]`)
+- **Threat Blocked:** Blocks lock-screen Control Center, Notifications, and USB accessories so thieves cannot enable Airplane Mode.
+- **Trade-off:** Forces thieves to power off the device, purging in-memory encryption keys.
+- **Async Q&A:** Q: Why block lock-screen Control Center? A: Prevents disabling Wi-Fi/Cellular tracking. | Q: USB setting? A: Restricted while locked.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_lockscreen_forensic_protection()`.
+- **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
+- **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
+
+---
+
+## `code_20_supervised_profile_removal_guard.py`
+### Architect X-Ray (CIS 3.1.1 Supervised Lock | Notes: `[1, 5]`)
+- **Threat Blocked:** Locks MDM profile removal to Never on Supervised Institutionally-Owned iPads to prevent user tampering.
+- **Trade-off:** Requires MDM wipe or Wipe-Free Migration to remove the management profile.
+- **Async Q&A:** Q: Required ownership for profile removal = Never? A: Institutionally-Owned Supervised. | Q: BYOD setting? A: Always.
+
+### Control & Kill-Switch Manual
+- **Activate:** Set `EXPECTED_ACCOUNT_ID`, pass `device_id` & payload to `enforce_supervised_profile_non_removal()`.
 - **Mutate:** Edit policy keys inside payload dict to tighten or relax controls.
 - **Kill-Switch:** Call `cleanup_resources(device_id)` to clear active locks.
 
