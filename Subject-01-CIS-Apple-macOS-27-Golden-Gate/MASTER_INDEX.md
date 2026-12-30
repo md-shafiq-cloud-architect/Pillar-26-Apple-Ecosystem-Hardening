@@ -1,0 +1,24 @@
+# Pillar-26-Apple-Ecosystem-Hardening — MASTER INDEX
+
+| Subject | Code File | Linked Notes | CIS Controls | Guard Function |
+| :--- | :--- | :--- | :--- | :--- |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_01_software_update_guard.py | `[2, 3]` | `CIS 1.1-1.6` | `enforce_software_update_policy()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_02_icloud_sync_guard.py | `[3, 4]` | `CIS 2.1.1.1-2.1.1.6` | `enforce_icloud_guard()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_03_firewall_stealth_guard.py | `[4]` | `CIS 2.2.1-2.2.2` | `enforce_firewall_stealth()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_04_airdrop_airplay_guard.py | `[4]` | `CIS 2.3.1.1-2.3.1.2` | `enforce_airdrop_airplay_lock()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_05_time_sync_guard.py | `[5]` | `CIS 2.3.2.1-2.3.2.2` | `enforce_time_sync()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_06_sharing_services_guard.py | `[5, 6]` | `CIS 2.3.3.1-2.3.3.11` | `enforce_sharing_lockdown()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_07_timemachine_profile_guard.py | `[6, 7]` | `CIS 2.3.4.1-2.4.1` | `enforce_backup_and_profile_lock()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_08_apple_intelligence_siri_guard.py | `[7, 8]` | `CIS 2.5.1.1-2.5.2.2` | `enforce_ai_and_siri_lockdown()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_09_location_tcc_fda_guard.py | `[8, 9]` | `CIS 2.6.1.1-2.6.2.1` | `enforce_location_and_tcc_guard()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_10_analytics_adtracking_guard.py | `[9, 10]` | `CIS 2.6.3.1-2.6.4` | `enforce_telemetry_and_ad_lock()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_11_gatekeeper_filevault_guard.py | `[10]` | `CIS 2.6.5-2.6.8` | `enforce_gatekeeper_and_filevault()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_12_hotcorners_power_guard.py | `[10, 11]` | `CIS 2.7.1-2.10.2` | `enforce_hotcorners_and_power()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_13_lockscreen_loginwindow_guard.py | `[11, 12]` | `CIS 2.11.1-2.11.5` | `enforce_lockscreen_and_loginwindow()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_14_guest_autologin_touchid_guard.py | `[12, 13, 14]` | `CIS 2.12.1-2.18.1` | `enforce_guest_and_account_lock()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_15_security_auditing_logs_guard.py | `[14, 15]` | `CIS 3.1-3.5` | `enforce_security_auditing()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_16_network_daemons_guard.py | `[15]` | `CIS 4.1-4.3` | `enforce_network_daemons_off()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_17_sip_amfi_ssv_filesystem_guard.py | `[15, 16]` | `CIS 5.1.1-5.1.7` | `enforce_boot_and_fs_integrity()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_18_password_apfs_encryption_guard.py | `[16, 17]` | `CIS 5.2.1-5.3.3` | `enforce_password_and_disk_crypto()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_19_sudo_root_xprotect_guard.py | `[17, 18]` | `CIS 5.4-5.11` | `enforce_sudo_root_and_xprotect()` |
+| `Subject-01-CIS-Apple-macOS-27-Golden-Gate` | code_20_safari_finder_terminal_guard.py | `[19, 20, 21]` | `CIS 6.1.1-6.5.1` | `enforce_apps_and_safari_lock()` |
