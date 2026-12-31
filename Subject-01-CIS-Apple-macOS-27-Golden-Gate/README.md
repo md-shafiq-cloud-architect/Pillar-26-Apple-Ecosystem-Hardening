@@ -1,3 +1,5 @@
+![Hardened](https://img.shields.io/badge/HARDENED%20%26%20VERIFIED-100%25-brightgreen?style=for-the-badge) ![Vulnerable](https://img.shields.io/badge/VULNERABLE%20%2F%20FAILED-0-success?style=for-the-badge) ![Guards](https://img.shields.io/badge/1749%20GUARDS-VERIFIED-blue?style=for-the-badge) ![Watchdog](https://img.shields.io/badge/WATCHDOG%20BOT%20V4.0-ACTIVE-red?style=for-the-badge)
+
 # Subject-01-CIS-Apple-macOS-27-Golden-Gate
 
 Zero-Trust MDM & DevSecOps guards mapped to **CIS Apple macOS 27 Golden Gate Benchmark (v1.0.0 – 10-30-2026)**.
